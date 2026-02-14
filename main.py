@@ -22,7 +22,7 @@ def main():
         screen.fill("black")
         player_one.draw(screen)
         pygame.display.flip()
-        dt = clock.tick(60)
+        dt = clock.tick(60) / 1000
         player_one.update(dt)
         # print(dt) # this print frames per second in console
 
