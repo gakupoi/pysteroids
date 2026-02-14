@@ -1,6 +1,7 @@
 import pygame
-from constants import * 
+from constants import *
 from logger import log_state
+from player import Player
 
 
 def main():
@@ -9,17 +10,21 @@ def main():
     print(f"Screen height: {SCREEN_HEIGHT}")
     pygame.init()
     screen = pygame.display.set_mode((SCREEN_WIDTH, SCREEN_HEIGHT))
+    player_one = Player(SCREEN_WIDTH / 2, SCREEN_HEIGHT / 2)
     while True:
         log_state()
-        clock=pygame.time.Clock()
+        clock = pygame.time.Clock()
         dt = 0
         for event in pygame.event.get():
             if event.type == pygame.QUIT:
-                return 
-        pygame.Surface.fill(screen, "black")
+                return
+
+        screen.fill("black")
+        player_one.draw(screen)
         pygame.display.flip()
         dt = clock.tick(60)
-        #print(dt) # this print frames per second in console
+        # print(dt) # this print frames per second in console
+
 
 if __name__ == "__main__":
     main()
